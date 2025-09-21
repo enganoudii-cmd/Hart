@@ -1,0 +1,20 @@
+import math
+import turtle
+
+def hearta(c):
+    return 15 * math.sin(c) ** 3
+
+def heartb(c):
+    return 12 * math.cos(c) - 5 * math.cos(2 * c) - 2 * math.cos(3 * c) - math.cos(4 * c)
+
+turtle.speed(0)
+turtle.bgcolor("black")
+
+colors = ["red"]
+
+for i in range(6000):
+    turtle.goto(hearta(i) * 20, heartb(i) * 20)
+    turtle.pencolor(colors[i % len(colors)])
+    turtle.goto(0, 0)
+
+turtle.done()
